@@ -1,0 +1,20 @@
+{
+  "name": "obsidian-3d-graph",
+  "version": "0.1.0",
+  "description": "3D brain-wave visualization of your Obsidian vault — grows in real-time as you write",
+  "main": "server/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "keywords": ["obsidian", "graph", "3d", "visualization", "knowledge-graph", "threejs"],
+  "license": "MIT",
+  "dependencies": {
+    "chokidar": "^3.6.0",
+    "express": "^4.19.2",
+    "gray-matter": "^4.0.3",
+    "minimist": "^1.2.8",
+    "ws": "^8.16.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "vault": "/absolute/path/to/your/obsidian/vault",
+  "port": 3737,
+  "ignore": [".obsidian", ".trash", "templates"],
+  "graph": {
+    "linkColor": "#00d4ff",
+    "nodeColor": "#ffd700",
+    "tagColor": "#ff4d8d",
+    "background": "#0a0e1a",
+    "pulseSpeed": 1.2,
+    "particleCount": 3
+  }
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Obsidian 3D Graph</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <div id="bg-noise"></div>
+
+  <canvas id="graph"></canvas>
+
+  <header class="hud hud-top">
+    <div class="brand">
+      <span class="brand-mark">◉</span>
+      <span class="brand-name">OBSIDIAN</span>
+      <span class="brand-sub">3D graph</span>
+    </div>
+    <div class="stats">
+      <div><span class="stat-label">nodes</span><span class="stat-val" id="stat-nodes">—</span></div>
+      <div><span class="stat-label">edges</span><span class="stat-val" id="stat-edges">—</span></div>
+      <div><span class="stat-label">status</span><span class="stat-val pulse" id="stat-status">init</span></div>
+    </div>
+  </header>
+
+  <aside class="hud hud-side" id="inspector" hidden>
+    <div class="inspector-head">
+      <span class="inspector-kind" id="ins-kind">note</span>
+      <button class="x" id="ins-close" aria-label="close">×</button>
+    </div>
+    <h2 id="ins-name"></h2>
+    <div class="inspector-meta">
+      <span id="ins-degree"></span>
+      <span id="ins-tags"></span>
+    </div>
+    <div class="inspector-section">
+      <div class="sec-label">connections</div>
+      <ul id="ins-links"></ul>
+    </div>
+  </aside>
+
+  <footer class="hud hud-bottom">
+    <div class="legend">
+      <span class="dot dot-note"></span> note
+      <span class="dot dot-tag"></span> tag
+      <span class="dot dot-pulse"></span> live
+    </div>
+    <div class="controls">
+      <button data-toggle="orbit" class="ctrl on" title="auto-orbit (O)">orbit</button>
+      <button data-toggle="pulse" class="ctrl on" title="brain pulses (B)">pulse</button>
+      <button data-toggle="particles" class="ctrl on" title="particles (P)">particles</button>
+      <button data-action="reset" class="ctrl" title="reset (R)">reset</button>
+    </div>
+  </footer>
+
+  <div class="boot" id="boot">
+    <div class="boot-ring"></div>
+    <div class="boot-text">awakening the graph…</div>
+  </div>
+
+  <!-- Three.js + 3d-force-graph via CDN -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/3d-force-graph@1.73.4/dist/3d-force-graph.min.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
